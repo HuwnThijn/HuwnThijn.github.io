@@ -1,6 +1,7 @@
 import { LayoutDashboard, ListTodo, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { BackendStatus } from '../features/health/backend-status'
 
 const navigationItems = [
   { label: 'Tổng quan', to: '/', Icon: LayoutDashboard, end: true },
@@ -72,6 +73,7 @@ export function AppLayout() {
           ))}
         </nav>
 
+        <BackendStatus />
         <div className="sidebar-footer">PHIÊN BẢN KHỞI TẠO</div>
       </aside>
 

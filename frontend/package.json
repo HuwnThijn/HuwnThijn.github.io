@@ -13,6 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.66.0",
     "@fontsource/be-vietnam-pro": "^6.0.2",
     "@fontsource/noto-sans": "^6.0.2",
     "lucide-react": "^0.468.0",

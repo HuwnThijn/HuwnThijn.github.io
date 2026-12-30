@@ -1,8 +1,30 @@
 # DÂN LÀNG OS
 
-Ứng dụng web quản lý cá nhân. Phase 0 dựng khung backend và frontend; chưa có đăng nhập hay Task Manager.
+Ứng dụng web quản lý cá nhân. Scaffold Phase 0 hiện có frontend, backend và kiểm tra kết nối health; chưa có đăng nhập hay Task Manager.
 
-## Chạy frontend trên Windows
+## Yêu cầu
+
+- Python 3.11 trở lên
+- Node.js 22.12 trở lên và npm
+
+## Cài đặt và chạy backend
+
+Mở terminal thứ nhất tại thư mục gốc:
+
+```powershell
+cd backend
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+uvicorn app.main:app --reload
+```
+
+Health API: <http://127.0.0.1:8000/api/v1/health>
+
+## Cài đặt và chạy frontend
+
+Mở terminal thứ hai tại thư mục gốc:
 
 ```powershell
 cd frontend
@@ -10,39 +32,26 @@ npm install
 npm run dev
 ```
 
-Vite sẽ in địa chỉ local trong terminal (mặc định <http://localhost:5173>).
+Mở URL Vite in ra trong terminal (mặc định <http://localhost:5173>). Frontend gọi `/api/v1/health` qua Vite dev proxy; proxy chuyển request tới backend ở `http://127.0.0.1:8000`, vì vậy backend cần đang chạy.
 
-## Kiểm tra frontend
+## Chạy kiểm tra
 
-Chạy trong thư mục `frontend`:
-
-```powershell
-npm run lint
-npm run typecheck
-npm test
-```
-
-## Chạy backend trên Windows
+Backend, từ thư mục gốc:
 
 ```powershell
 cd backend
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-Copy-Item .env.example .env
-uvicorn app.main:app --reload
-```
-
-API health: <http://127.0.0.1:8000/api/v1/health>
-
-## Kiểm tra backend
-
-Chạy trong thư mục `backend`:
-
-```powershell
 ruff check app tests
 mypy app tests
 pytest
+```
+
+Frontend, từ thư mục gốc:
+
+```powershell
+cd frontend
+npm run lint
+npm run typecheck
+npm test
 ```
 
 ## Quyết định bảo mật cho MVP

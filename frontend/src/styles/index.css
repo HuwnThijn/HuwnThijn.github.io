@@ -180,6 +180,62 @@ a:focus-visible {
   font-size: 10px;
 }
 
+.backend-status {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-muted-fg);
+  font-size: 13px;
+}
+
+.backend-status-icon {
+  flex: 0 0 auto;
+}
+
+.backend-status-icon--loading {
+  animation: backend-status-spin 1.2s linear infinite;
+}
+
+.backend-status--online {
+  color: var(--color-success);
+}
+
+.backend-status--error {
+  color: var(--color-danger);
+}
+
+.backend-status-retry {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-fg);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.backend-status-retry:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
+@keyframes backend-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .workspace {
   min-height: 100vh;
   margin-left: 256px;
@@ -375,5 +431,6 @@ h1 {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
