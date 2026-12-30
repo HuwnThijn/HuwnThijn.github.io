@@ -1,6 +1,26 @@
 # DÂN LÀNG OS
 
-Ứng dụng web quản lý cá nhân. Phase 0 hiện chỉ dựng khung backend; chưa có frontend, đăng nhập hay Task.
+Ứng dụng web quản lý cá nhân. Phase 0 dựng khung backend và frontend; chưa có đăng nhập hay Task Manager.
+
+## Chạy frontend trên Windows
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Vite sẽ in địa chỉ local trong terminal (mặc định <http://localhost:5173>).
+
+## Kiểm tra frontend
+
+Chạy trong thư mục `frontend`:
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+```
 
 ## Chạy backend trên Windows
 
